@@ -42,10 +42,11 @@ $appDir = dirname(__DIR__);
 try {
     $publisher = new Publisher((string)getenv('OUTPUT_DIR'));
     $publisher->copyFilesFromDirectory("$appDir/assets");
+    $fetcher = new PhotoFetcher();
 
     foreach ($years as $year) {
         try {
-            $photos = (new PhotoFetcher())->fetchPhotosForYear($year, (string)getenv('FLICKR_USER_ID'));
+            $photos = $fetcher->fetchPhotosForYear($year, (string)getenv('FLICKR_USER_ID'));
         } catch (Exception $e) {
             error_log("Could not fetch photos for $year: " . $e->getMessage());
             if ($publisher->hasFile("$year.html")) {

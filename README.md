@@ -4,6 +4,8 @@ Source code for [project365.akrabat.com](https://project365.akrabat.com).
 
 This static site displays my photo-a-day picture for each day of the year. `bin/update.php` fetches the photos from Flickr, renders an HTML page for each year, and writes it, along with the files in `assets/`, into an output directory that the web server serves.
 
+Each year's photos come from the Flickr album titled `365: YEAR` (or `365:YEAR`). If a year has no album, `bin/update.php` uses the photos tagged `365:YEAR`.
+
 ## Configuration
 
 `bin/update.php` reads these environment variables:

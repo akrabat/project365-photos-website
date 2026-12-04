@@ -54,8 +54,6 @@ class PhotoFetcher
         }
         krsort($photos);
 
-        error_log('Found ' . count($photos) . ' photos.');
-
         return ['photo' => $photos];
     }
 

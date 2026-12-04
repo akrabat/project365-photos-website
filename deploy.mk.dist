@@ -1,0 +1,3 @@
+SERVER = example.com
+SSH_USER = deploy
+SITE_DIR = /var/www/vhosts/example.com/live
